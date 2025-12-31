@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 – Rajanna</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  background:black;color:white;height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  text-align:center;overflow:hidden;position:relative;
+}
+
+.screen{display:none;padding:20px;animation:fade 0.8s ease;}
+.screen.active{display:block;}
+
+h1{font-size:2.2em;margin-bottom:15px;}
+p{font-size:1.2em;line-height:1.6;opacity:0.9;}
+
+.hint{
+  margin-top:25px;
+  font-size:0.9em;
+  opacity:0.6;
+  cursor:pointer;
+}
+
+.my-name{
+  position:absolute;left:15px;bottom:15px;
+  font-size:0.75em;opacity:0.5;
+}
+
+.signature{
+  position:absolute;right:20px;bottom:15px;
+  font-family:'Allura',cursive;
+  font-size:1.6em;opacity:0.85;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.95);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="my-name">— Avijit</div>
+<div class="signature">Rajanna</div>
+
+<div class="screen active">
+  <h1>🌟 Hey Rajanna</h1>
+  <p>
+    Before this year ends,<br>
+    I want you to see something special…
+  </p>
+  <div class="hint">👉 Tap here</div>
+</div>
+
+<div class="screen">
+  <h1>💖 From My Heart</h1>
+  <p>
+    Thank you for every smile,<br>
+    every memory,<br>
+    and every moment you made beautiful.<br><br>
+    This year was better because of you.
+  </p>
+  <div class="hint">👉 Tap here</div>
+</div>
+
+<div class="screen">
+  <h1>🎉 Happy New Year 2026 🎉</h1>
+  <p>
+    Rajanna,<br><br>
+    May this new year bring you happiness,<br>
+    peace, love, and success.<br><br>
+    Let’s make 2026 unforgettable 💫
+  </p>
+  <div class="hint">❤️ Tap to finish</div>
+</div>
+
+<audio id="bgm" loop>
+  https://youtube.com/shorts/F0YjVJnyzqY?si=AHHggK_EElRein6w
+</audio>
+
+<script>
+const screens=document.querySelectorAll('.screen');
+const hints=document.querySelectorAll('.hint');
+const music=document.getElementById('bgm');
+let current=0,played=false;
+
+hints.forEach(hint=>{
+  hint.addEventListener('click',()=>{
+    if(!played){
+      music.play().catch(()=>{});
+      played=true;
+    }
+    screens[current].classList.remove('active');
+    current++;
+    if(current<screens.length){
+      screens[current].classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
